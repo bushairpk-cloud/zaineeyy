@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080c10">
+<title>ZAINEEYY — Tactical Operations</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+
+<div id="menu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-top"><div class="wordmark"><span class="mark">Z</span> ZAINEEYY <small>TACTICAL OPERATIONS</small></div><div class="top-right">OFFLINE CAMPAIGN <i></i> BUILD 1.0</div></div>
+  <div class="menu-content">
+    <div class="menu-copy">
+      <div class="eyebrow">SINGLE PLAYER · CLASSIFIED OPERATION</div>
+      <h1>NO ONE<br><em>GETS LEFT</em><br>BEHIND.</h1>
+      <p>Enter hostile territory. Adapt. Survive. Complete the mission.</p>
+      <div class="menu-buttons">
+        <button id="campaignBtn" class="primary">▶ &nbsp; DEPLOY CAMPAIGN</button>
+        <button id="loadoutBtn" class="secondary">WEAPON LOADOUT</button>
+        <button id="briefingBtn" class="secondary">MISSION BRIEFING</button>
+      </div>
+      <div class="campaign-progress"><span>CAMPAIGN PROGRESS</span><b id="menuProgress">LEVEL 01 / 100+</b><div class="progress-track"><i id="progressBar"></i></div></div>
+    </div>
+    <div class="operator-art" aria-hidden="true">
+      <div class="operator-glow"></div><div class="operator-soldier">
+        <div class="helmet"></div><div class="head"></div><div class="neck"></div><div class="torso"></div>
+        <div class="vest"></div><div class="strap"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+        <div class="rifle"></div><div class="mag"></div><div class="leg leg-left"></div><div class="leg leg-right"></div>
+      </div>
+      <div class="operator-label"><b>OPERATOR 01</b><span>CALLSIGN: WRAITH</span><span>STATUS: READY</span></div>
+    </div>
+  </div>
+  <div class="menu-footer"><span>WASD MOVE · MOUSE AIM · LEFT CLICK FIRE · R RELOAD</span><span>DESIGNED FOR OFFLINE PLAY</span></div>
+</div>
+
+<div id="loadout" class="modal hidden">
+  <div class="modal-card"><button class="close" data-close="loadout">×</button><div class="eyebrow">ARMOURY / FIELD CONFIGURATION</div><h2>WEAPON LOADOUT</h2><p class="muted">Choose your primary weapon before deployment.</p>
+    <div class="weapon-options">
+      <button class="weapon-option selected" data-weapon="0"><b>01</b><span><strong>VX-9 SIDEARM</strong><small>Reliable semi-auto · 12 rounds</small></span><i>9MM</i></button>
+      <button class="weapon-option" data-weapon="1"><b>02</b><span><strong>AR-45 ASSAULT RIFLE</strong><small>Full-auto · 30 rounds</small></span><i>5.56</i></button>
+      <button class="weapon-option" data-weapon="2"><b>03</b><span><strong>M12 MARKSMAN</strong><small>High impact · 5 rounds</small></span><i>7.62</i></button>
+    </div><button class="primary wide" data-close="loadout">CONFIRM LOADOUT</button>
+  </div>
+</div>
+
+<div id="briefing" class="modal hidden"><div class="modal-card"><button class="close" data-close="briefing">×</button><div class="eyebrow">INTELLIGENCE / MISSION PARAMETERS</div><h2>THE LONG CAMPAIGN</h2><p>100+ procedurally varied operations across urban, desert, jungle, arctic and industrial theatres. Hostile numbers, resilience and aggression increase as you advance. Every fifth operation introduces an elite commander.</p><ul class="brief-list"><li><b>OBJECTIVE</b><span>Eliminate all hostile combatants.</span></li><li><b>FIELD SUPPORT</b><span>Ammo and armour replenish between missions.</span></li><li><b>SURVIVAL</b><span>Use cover, keep moving and manage reloads.</span></li><li><b>OFFLINE</b><span>All game logic and visuals run locally in your browser.</span></li></ul><button class="primary wide" data-close="briefing">UNDERSTOOD</button></div></div>
+
+<div id="hud" class="hidden">
+  <header class="hud-top"><div class="hud-brand">Z<span>/</span> ZAINEEYY</div><div class="objective"><small>OPERATION <b id="levelNo">01</b> · <span id="biome">URBAN DISTRICT</span></small><strong id="objective">ELIMINATE ALL HOSTILES</strong></div><div class="hud-right"><span>ELIMINATIONS <b id="kills">00</b></span><span>HOSTILES <b id="hostiles">00</b></span><button id="pauseBtn">Ⅱ</button></div></header>
+  <div class="compass"><span>N</span><i></i><span>NE</span><i></i><span>E</span></div>
+  <div class="hit-marker" id="hitMarker">×</div>
+  <div class="crosshair"><i class="top"></i><i class="bottom"></i><i class="left"></i><i class="right"></i><b></b></div>
+  <div class="hud-bottom-left"><div class="status-label">VITALS <b id="healthVal">100</b></div><div class="bar"><i id="healthFill"></i></div><div class="status-label">ARMOUR <b id="armorVal">50</b></div><div class="bar armour"><i id="armorFill"></i></div></div>
+  <div class="hud-bottom-right"><div class="weapon-hud"><div><small>ACTIVE WEAPON</small><b id="weaponTitle">VX-9 SIDEARM</b></div><div class="ammo"><strong id="ammoVal">12</strong><span>/ <i id="reserveVal">72</i></span></div></div><div class="reload-hint" id="reloadHint">R  RELOAD &nbsp; · &nbsp; 1 / 2 / 3  CHANGE WEAPON</div></div>
+  <div id="toast"></div><div id="damageFlash"></div>
+</div>
+
+<div id="pause" class="screen overlay hidden"><div class="pause-card"><div class="eyebrow">OPERATION SUSPENDED</div><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME MISSION</button><button id="quitBtn" class="secondary">RETURN TO MAIN MENU</button></div></div>
+<div id="result" class="screen overlay hidden"><div class="pause-card"><div class="eyebrow">MISSION DEBRIEF</div><h2 id="resultTitle">AREA SECURED</h2><p id="resultText"></p><button id="continueBtn" class="primary">CONTINUE</button><button id="menuBtn" class="secondary">MAIN MENU</button></div></div>
+
+<div id="mobileControls">
+  <div id="movePad"><div id="moveNub"></div></div>
+  <button id="mobileFire">FIRE</button><button id="mobileReload">↻</button><button id="mobileJump">RUN</button>
+</div>
+<div id="toastScreen" class="hidden"></div>
+<script src="./game.js"></script>
+</body></html>
